@@ -1,45 +1,159 @@
-/* Global styles */
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-  background-color: #f8f9fa;
+/* Global Reset and Base Styles */
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #2c3e50;
+  --light-color: #ecf0f1;
+  --dark-color: #2c3e50;
+  --success-color: #2ecc71;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+  --border-radius: 10px;
 }
 
-/* App container */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9f9f9;
+  color: var(--dark-color);
+  line-height: 1.6;
+}
+
+/* App Container */
 .App {
+  min-height: 100vh;
+}
+
+/* Navbar Styles */
+.custom-navbar {
+  background: linear-gradient(135deg, var(--primary-color), #2980b9);
+  padding: 1rem 2rem;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.custom-navbar .navbar-brand {
+  color: white;
+  font-weight: 600;
+  font-size: 1.5rem;
+  transition: var(--transition);
+}
+
+.custom-navbar .navbar-brand:hover {
+  color: var(--light-color);
+}
+
+/* Heading Styles with Beautiful Gradient Underline */
+/* Heading Styles without Underline */
+.custom-heading {
+  margin: 2rem 0;
+  color: var(--secondary-color);
+  font-size: 2.5rem;
+  font-weight: 700;
   text-align: center;
 }
 
-/* Navbar styles */
-.custom-navbar {
-  background-color: #007bff;
-  padding: 1rem;
-  color: white;
+.custom-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--success-color));
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
 }
 
-/* Heading styles */
-.custom-heading {
-  margin: 2rem 0;
-  color: #333;
-}
-
-/* Card container */
+/* Card Container */
 .card-container {
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
+  align-items: stretch;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.5rem;
   margin: 2rem auto;
   max-width: 1200px;
+  padding: 0 1rem;
 }
 
-/* Card styles */
+/* Card Styles */
 .custom-card {
-  width: 18rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  padding: 1rem;
+  width: 100%;
+  max-width: 350px;
+  border: none;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  overflow: hidden;
   background: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.custom-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.custom-card .card-body {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.custom-card .card-title {
+  color: var(--primary-color);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.custom-card .card-text {
+  color: var(--dark-color);
+  font-size: 1rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* Button Styles */
+.btn-custom {
+  background: linear-gradient(135deg, var(--primary-color), #2980b9);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+  margin-top: 1rem;
+  align-self: center;
+}
+
+.btn-custom:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .card-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .custom-card {
+    max-width: 100%;
+  }
 }

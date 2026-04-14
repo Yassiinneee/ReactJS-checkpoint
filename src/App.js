@@ -18,22 +18,28 @@ function App() {
           <div className="card-container">
             <Card className="custom-card">
               <Card.Body>
-                <Card.Title>Card 1</Card.Title>
-                <Card.Text>This is the content of Card 1.</Card.Text>
+                <Card.Title>Discover Our Features</Card.Title>
+                <Card.Text>Explore a wide range of features designed to make your experience seamless.</Card.Text>
+                    <a href="#!" className="btn-custom">Discover</a>
+
               </Card.Body>
             </Card>
 
             <Card className="custom-card">
               <Card.Body>
-                <Card.Title>Card 2</Card.Title>
-                <Card.Text>This is the content of Card 2.</Card.Text>
+                <Card.Title>Easy to Use</Card.Title>
+                <Card.Text>Our platform is built with simplicity in mind.
+                  Whether you're a beginner or an expert, you'll find everything easy to navigate and use.
+</Card.Text>
               </Card.Body>
             </Card>
 
             <Card className="custom-card">
               <Card.Body>
-                <Card.Title>Card 3</Card.Title>
-                <Card.Text>This is the content of Card 3.</Card.Text>
+                <Card.Title>Get Started Today</Card.Title>
+                <Card.Text>Ready to dive in? Sign up now and start enjoying the benefits of our platform.</Card.Text>
+                    <a href="#!" className="btn-custom">Sign Up</a>
+
               </Card.Body>
             </Card>
           </div>
